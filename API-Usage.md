@@ -32,17 +32,17 @@ Enable / disable the audio to a specific player, the audio still plays even if t
 | slot | `int` | player slot |
 | hearing | `boolean` | hearing or not |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->SetPlayerHearing(slot, hearing);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.SetPlayerHearing(slot, hearing);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:SetPlayerHearing(slot, hearing)
 ```
@@ -55,17 +55,17 @@ Enable / disable the audio to all players, the audio still plays even if they ca
 | --- | --- | --- |
 | hearing | `boolean` | hearing or not |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->SetAllHearing(hearing);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.SetAllHearing(hearing);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:SetAllHearing(hearing)
 ```
@@ -82,17 +82,17 @@ Return if a player is hearing or not.
 | --- | --- | --- |
 | hearing | `boolean` | hearing or not |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 auto hearing = pAudio->IsHearing(slot);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 var hearing = Audio.IsHearing(slot);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 local hearing = audio:IsHearing(slot)
 ```
@@ -106,17 +106,17 @@ Play an audio buffer to specific player. The audio buffer can be in any format a
 | audioBuffer | `std::string` or `string` | audio buffer |
 | volume | `float` | default 1.0 |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->PlayToPlayerFromBuffer(slot, audioBuffer, volume);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.PlayToPlayerFromBuffer(slot, audioBuffer, volume);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:PlayToPlayerFromBuffer(slot, audioBuffer, volume)
 ```
@@ -129,17 +129,17 @@ Play an audio file to specific player. The audio path is recommended to be absol
 | audioPath | `std::string` or `string` | audio path, absolute path is recommended |
 | volume | `float` | default 1.0 |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->PlayToPlayerFromFile(slot, audioPath, volume);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.PlayToPlayerFromFile(slot, audioPath, volume);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:PlayToPlayerFromFile(slot, audioPath, volume)
 ```
@@ -152,17 +152,17 @@ Play an audio buffer to **ALL** players. The audio buffer can be in any format a
 | audioBuffer | `std::string` or `string` | audio buffer |
 | volume | `float` | default 1.0 |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->PlayFromBuffer(audioBuffer, volume);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.PlayFromBuffer(audioBuffer, volume);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:PlayFromBuffer(audioBuffer, volume)
 ```
@@ -175,17 +175,17 @@ Play an audio file to **ALL** players. The audio path is recommended to be absol
 | audioPath | `std::string` or `string` | audio path, absolute path is recommended |
 | volume | `float` | default 1.0 |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->PlayFromFile(audioPath, volume);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.PlayFromFile(audioPath, volume);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:PlayFromFile(audioPath, volume)
 ```
@@ -201,17 +201,17 @@ Return if theres an audio playing to specific player now.
 | --- | --- | --- |
 | playing | `boolean` | playing or not |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 bool playing = pAudio->IsPlaying(slot);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 bool playing = Audio.IsPlaying(slot);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 local playing = audio:IsPlaying(slot)
 ```
@@ -224,17 +224,17 @@ Return if theres an audio playing to **ALL** players now.
 | --- | --- | --- |
 | playing | `boolean` | playing or not |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 bool playing = pAudio->IsAllPlaying();
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 bool playing = Audio.IsAllPlaying();
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 local playing = audio:IsAllPlaying()
 ```
@@ -250,7 +250,7 @@ Register a listener when a play starts.
 | --- | --- | --- |
 | id | `int` | The id of the registered handler. Use this to unregister it. |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 void Handler(int slot) 
 {
@@ -259,7 +259,7 @@ void Handler(int slot)
 pAudio->RegisterPlayStartListener(&Handler);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 public static void PlayStartHandler(int slot)
 {
@@ -268,7 +268,7 @@ public static void PlayStartHandler(int slot)
 Audio.RegisterPlayStartListener(PlayStartHandler);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 local handler = function (slot)
   // xxx
@@ -283,18 +283,18 @@ Unregister a listener when a play starts.
 | --- | --- | --- |
 | `handler` or `handler id` | `int` or `Function` | the handler, metamod use handler id, css and swiftly use handler |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 int id = pAudio->RegisterPlayStartListener(&Handler);
 pAudio->UnregisterPlayStartListener(id);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.UnregisterPlayStartListener(PlayStartHandler);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:UnregisterPlayStartListener(handler)
 ```
@@ -311,7 +311,7 @@ Register a listener when a play ends.
 | --- | --- | --- |
 | id | `int` | The id of the registered handler. Use this to unregister it. |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 void Handler(int slot) 
 {
@@ -320,7 +320,7 @@ void Handler(int slot)
 pAudio->RegisterPlayEndListener(&Handler);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 public static void PlayEndHandler(int slot)
 {
@@ -329,7 +329,7 @@ public static void PlayEndHandler(int slot)
 Audio.RegisterPlayEndListener(PlayEndHandler);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 local handler = function (slot)
   // xxx
@@ -344,18 +344,18 @@ Unregister a listener when a play ends.
 | --- | --- | --- |
 | `handler` or `handler id` | `int` or `Function` | the handler, metamod use handler id, css and swiftly use handler |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 int id = pAudio->RegisterPlayEndListener(&Handler);
 pAudio->UnregisterPlayEndListener(id);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.UnregisterPlayEndListener(PlayEndHandler);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:UnregisterPlayEndListener(handler)
 ```
@@ -366,17 +366,17 @@ Set the player of the audio.
 | --- | --- | --- |
 | `slot` | `int` | default -1, can be invalid, when it's valid, the game will show the player with that slot as the player of the audio, when it's invalid, the game won't show the player |
 
-#### Metamod Usage
+##### Metamod Usage
 ```cpp
 pAudio->SetPlayer(slot);
 ```
 
-#### CounterStrikeSharp Usage
+##### CounterStrikeSharp Usage
 ```csharp
 Audio.SetPlayer(slot);
 ```
 
-#### Swiftly Usage
+##### Swiftly Usage
 ```lua
 audio:SetPlayer(slot)
 ```
