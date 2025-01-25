@@ -244,7 +244,7 @@ local playing = audio:IsAllPlaying()
 Register a listener when a play starts.
 | Params | Type | Description |
 | --- | --- | --- |
-| handler | `Function (int slot) => void` | the handler |
+| handler | `Function (int slot) => void` | the handler, slot is player slot, -1 if global |
 
 | Return | Type | Description |
 | --- | --- | --- |
@@ -305,7 +305,7 @@ audio:UnregisterPlayStartListener(handler)
 Register a listener when a play ends.
 | Params | Type | Description |
 | --- | --- | --- |
-| handler | `Function (int slot) => void` | the handler |
+| handler | `Function (int slot) => void` | the handler, slot is player slot, -1 if global |
 
 | Return | Type | Description |
 | --- | --- | --- |
@@ -359,6 +359,69 @@ Audio.UnregisterPlayEndListener(PlayEndHandler);
 ```lua
 audio:UnregisterPlayEndListener(handler)
 ```
+
+
+## `RegisterPlayListener`
+Register a listener when a play net message being sent, basically will be called per 40 milliseconds.
+| Params | Type | Description |
+| --- | --- | --- |
+| handler | `Function (int slot, int progress) => void` | the handler, slot is player slot, -1 if global, progress is in milliseconds  |
+
+| Return | Type | Description |
+| --- | --- | --- |
+| id | `int` | The id of the registered handler. Use this to unregister it. |
+
+**Metamod Usage**
+```cpp
+void Handler(int slot, int progress) 
+{
+  // xxx
+}
+pAudio->RegisterPlayListener(&Handler);
+```
+
+**CounterStrikeSharp Usage**
+```csharp
+public static void PlayHandler(int slot, int progress)
+{
+  // xxx
+}
+Audio.RegisterPlayListener(PlayHandler);
+```
+
+**Swiftly Usage**
+```lua
+local handler = function (slot, progress)
+  // xxx
+end
+audio:RegisterPlayListener(handler)
+```
+
+
+## `UnregisterPlayListener`
+Unregister the play listener.
+| Params | Type | Description |
+| --- | --- | --- |
+| `handler` or `handler id` | `int` or `Function` | the handler, metamod use handler id, css and swiftly use handler |
+
+**Metamod Usage**
+```cpp
+int id = pAudio->RegisterPlayListener(&Handler);
+pAudio->UnregisterPlayListener(id);
+```
+
+**CounterStrikeSharp Usage**
+```csharp
+Audio.UnregisterPlayListener(PlayHandler);
+```
+
+**Swiftly Usage**
+```lua
+audio:UnregisterPlayListener(handler)
+```
+
+
+
 
 ## `SetPlayer`
 Set the player of the audio.
